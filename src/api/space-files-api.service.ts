@@ -355,7 +355,7 @@ export type RequestSpaceFileAccessUsersParams = Partial<Pick<RequestBaseParams, 
     file_id: string;
     with_owner?: boolean;
     search?: string;
-    access_mode?: PermissionType.Read | PermissionType.Write | PermissionType.Full | PermissionType.SpaceManage;
+    access_mode?: PermissionType;
 };
 
 export interface SpaceFileAccessUser {
