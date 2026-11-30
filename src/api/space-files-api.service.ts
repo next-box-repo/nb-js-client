@@ -3,11 +3,13 @@ import {
     HttpEvent,
     OnUploadProgress,
     PermissionType,
+    RequestBaseParams,
     ResponseList,
     ResponseType,
     SpaceElement,
     StorageElementType,
     StorageElementVersionLock,
+    UserInfo,
 } from '../types';
 import { RequestStorageListParams } from './storage-element-api.service';
 
@@ -32,6 +34,13 @@ export class SpaceFilesApiService {
         params: RequestSpaceElementListParams,
     ): Promise<SpaceListResponse<SpaceElement>> {
         return this.client.rest.get(`${SPACES}/${id}${FILES}/list`, params);
+    }
+
+    listAccessUsers(
+        id: number,
+        params: RequestSpaceFileAccessUsersParams,
+    ): Promise<ResponseList<SpaceFileAccessUser>> {
+        return this.client.rest.get(`${SPACES}/${id}/access/users`, params);
     }
 
     search(
@@ -340,4 +349,16 @@ export interface SpaceListResponse<T> extends ResponseList<T> {
     files_count: number;
     folders_count: number;
     access_mode: PermissionType;
+}
+
+export type RequestSpaceFileAccessUsersParams = Partial<Pick<RequestBaseParams, 'limit' | 'offset'>> & {
+    file_id: string;
+    with_owner?: boolean;
+    search?: string;
+    access_mode?: PermissionType;
+};
+
+export interface SpaceFileAccessUser {
+    access_mode: PermissionType;
+    user_info: Omit<UserInfo, 'is_active'>;
 }
