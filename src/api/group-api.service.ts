@@ -8,12 +8,18 @@ import {
 } from '../types';
 
 const GROUPS = '/groups';
+const GROUPS_CONTAIN = `${GROUPS}/contain`;
+const USERS_ME = '/users/me';
 
 export class GroupApiService {
     constructor(private client: Client) {}
 
     list(params: RequestUserGroupListParams): Promise<ResponseList<UserGroup>> {
         return this.client.rest.get(GROUPS, params);
+    }
+
+    contain(user_id: number): Promise<UserGroup[]> {
+        return this.client.rest.get(`${GROUPS_CONTAIN}/${user_id}`);
     }
 
     get(id: number): Promise<ResponseItem<UserGroup>> {
@@ -44,6 +50,10 @@ export class GroupApiService {
 
     delete(id: number): Promise<void> {
         return this.client.rest.delete(`${GROUPS}/${id}`);
+    }
+
+    leave(id: number): Promise<void> {
+        return this.client.rest.delete(`${GROUPS}/${id}${USERS_ME}`);
     }
 }
 
