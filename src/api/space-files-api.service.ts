@@ -83,14 +83,14 @@ export class SpaceFilesApiService {
     copy(
         id: number,
         params: RequestSpaceCopyFileParams,
-    ): Promise<SpaceElement> {
+    ): Promise<void> {
         return this.client.rest.post(`${SPACES}/${id}${FILES_COPY}`, params);
     }
 
     copyFromNextbox(
         id: number,
         params: RequestCopyFromNextboxParams,
-    ): Promise<SpaceElement> {
+    ): Promise<void> {
         return this.client.rest.post(
             `${SPACES}/${id}${FILES_COPY}/from/nextbox`,
             params,
@@ -100,7 +100,7 @@ export class SpaceFilesApiService {
     copyToNextbox(
         id: number,
         params: RequestCopyToNextboxParams,
-    ): Promise<SpaceElement> {
+    ): Promise<void> {
         return this.client.rest.post(
             `${SPACES}/${id}${FILES_COPY}/to/nextbox`,
             params,
@@ -270,27 +270,30 @@ export interface RequestSpaceDeleteFilesParams {
 
 export interface RequestSpaceCopyFileParams {
     file_id: string;
+    file_version_id?: string | null;
+    name?: string | null;
     to_parent_id?: string | null;
     to_space_id?: number | null;
+    work_dir_path_from?: string | null;
+    work_dir_path_to?: string | null;
     overwrite?: boolean;
     resolve_conflict_duplicate?: boolean;
 }
 
 export type RequestCopyFromNextboxParams = Pick<
     RequestSpaceCopyFileParams,
-    'overwrite' | 'resolve_conflict_duplicate'
+    'file_version_id' | 'name' | 'to_parent_id' | 'overwrite' | 'resolve_conflict_duplicate'
 > & {
-    to_parent_id?: string;
     from_path: string;
-    from_divide_id?: number;
+    from_divide_id?: number | null;
 };
 
 export type RequestCopyToNextboxParams = Pick<
     RequestSpaceCopyFileParams,
-    'file_id' | 'overwrite' | 'resolve_conflict_duplicate'
+    'file_id' | 'file_version_id' | 'name' | 'overwrite' | 'resolve_conflict_duplicate'
 > & {
     to_path: string;
-    to_divide_id?: number;
+    to_divide_id?: number | null;
 };
 
 export interface RequestSpaceDownloadFileParams {
