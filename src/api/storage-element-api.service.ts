@@ -35,8 +35,9 @@ export class StorageElementApiService {
 
     list(
         params?: RequestStorageListParams,
+        signal?: AbortSignal,
     ): Promise<StorageListResponse<StorageElement>> {
-        return this.client.rest.get(STORAGE, params);
+        return this.client.rest.get(STORAGE, params, { signal });
     }
 
     info(params: RequestStorageListItemParams): Promise<StorageElement> {
