@@ -107,6 +107,46 @@ export class SpaceFilesApiService {
         );
     }
 
+    unzipFromNextbox(
+        id: number,
+        params: RequestUnzipFromNextboxParams,
+    ): Promise<void> {
+        return this.client.rest.post(
+            `${SPACES}/${id}${FILES}/unzip/from/nextbox`,
+            params,
+        );
+    }
+
+    unzipToNextbox(
+        id: number,
+        params: RequestUnzipToNextboxParams,
+    ): Promise<void> {
+        return this.client.rest.post(
+            `${SPACES}/${id}${FILES}/unzip/to/nextbox`,
+            params,
+        );
+    }
+
+    zipFromNextbox(
+        id: number,
+        params: RequestZipFromNextboxParams,
+    ): Promise<void> {
+        return this.client.rest.post(
+            `${SPACES}/${id}${FILES}/zip/from/nextbox`,
+            params,
+        );
+    }
+
+    zipToNextbox(
+        id: number,
+        params: RequestZipToNextboxParams,
+    ): Promise<void> {
+        return this.client.rest.post(
+            `${SPACES}/${id}${FILES}/zip/to/nextbox`,
+            params,
+        );
+    }
+
     download(
         id: number,
         params: RequestSpaceDownloadFileParams,
@@ -295,6 +335,40 @@ export type RequestCopyToNextboxParams = Pick<
     to_path: string;
     to_divide_id?: number | null;
 };
+
+export interface RequestUnzipFromNextboxParams {
+    dst_folder: string;
+    from_path: string;
+    from_divide_id?: number | null;
+    to_parent_id?: string | null;
+    overwrite?: boolean;
+}
+
+export interface RequestUnzipToNextboxParams {
+    dst_folder: string;
+    file_id: string;
+    to_path: string;
+    to_divide_id?: number | null;
+    overwrite?: boolean;
+}
+
+export interface RequestZipFromNextboxParams {
+    from_paths: string[];
+    from_divide_id?: number | null;
+    to_parent_id?: string | null;
+    name?: string;
+    overwrite?: boolean;
+    time_zone?: number;
+}
+
+export interface RequestZipToNextboxParams {
+    file_ids: string[];
+    to_path: string;
+    to_divide_id?: number | null;
+    name?: string;
+    overwrite?: boolean;
+    time_zone?: number;
+}
 
 export interface RequestSpaceDownloadFileParams {
     file_id: string;
