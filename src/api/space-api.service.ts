@@ -19,8 +19,8 @@ export class SpaceApiService {
         return this.client.rest.get(`${SPACES}/${id}`);
     }
 
-    list(params: RequestSpaceListParams): Promise<ResponseList<Space>> {
-        return this.client.rest.get(SPACES, params);
+    list(params: RequestSpaceListParams, signal?: AbortSignal): Promise<ResponseList<Space>> {
+        return this.client.rest.get(SPACES, params, { signal });
     }
 
     create(params: RequestSpaceCreateParams): Promise<Space> {

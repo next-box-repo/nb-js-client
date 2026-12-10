@@ -32,8 +32,9 @@ export class SpaceFilesApiService {
     list(
         id: number,
         params: RequestSpaceElementListParams,
+        signal?: AbortSignal,
     ): Promise<SpaceListResponse<SpaceElement>> {
-        return this.client.rest.get(`${SPACES}/${id}${FILES}/list`, params);
+        return this.client.rest.get(`${SPACES}/${id}${FILES}/list`, params, { signal });
     }
 
     listAccessUsers(
