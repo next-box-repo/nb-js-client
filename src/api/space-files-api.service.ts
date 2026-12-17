@@ -7,6 +7,7 @@ import {
     ResponseList,
     ResponseType,
     SpaceElement,
+    StorageElementHistory,
     StorageElementType,
     StorageElementVersionLock,
     UserInfo,
@@ -52,6 +53,13 @@ export class SpaceFilesApiService {
 
     get(id: number, params: { file_id: string }): Promise<SpaceElement> {
         return this.client.rest.get(`${SPACES}/${id}${FILES}`, params);
+    }
+
+    history(
+        id: number,
+        params: RequestSpaceFileHistoryParams,
+    ): Promise<ResponseList<StorageElementHistory>> {
+        return this.client.rest.get(`${SPACES}/${id}${FILES}/history`, params);
     }
 
     create(
@@ -291,6 +299,12 @@ export type RequestSpaceElementListParams = Pick<
 export interface RequestSpaceGetFileParams {
     file_id: string;
 }
+
+export type RequestSpaceFileHistoryParams = Partial<
+    Pick<RequestBaseParams, 'limit' | 'offset'>
+> & {
+    file_id: string;
+};
 
 export interface RequestSpaceReplaceFileParams {
     file_id: string;
