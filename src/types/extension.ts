@@ -75,7 +75,10 @@ export interface ExtensionMetaPayload {
 }
 
 export interface ExtensionTag {
+    /** Stable tag value used for filtering (in Russian). */
     tag: string;
+    /** Localized tag name used for display. */
+    name: string;
     count: number;
 }
 
@@ -133,5 +136,5 @@ export interface ExtensionListParams extends RequestBaseParams {
 
 export type ExtensionTagListParams = Pick<
     ExtensionListParams,
-    'file_mode' | 'type'
+    'file_mode' | 'type' | 'lang'
 >;

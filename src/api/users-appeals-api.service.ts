@@ -10,12 +10,14 @@ const FILE = `${APPEALS}/file`;
 export class UsersAppealsApiService {
     constructor(private client: Client) {}
 
-    category(): Promise<ResponseList<Category>> {
-        return this.client.rest.get(CATEGORY);
+    category(params?: RequestAppealCategoryParams): Promise<ResponseList<Category>> {
+        return this.client.rest.get(CATEGORY, params);
     }
     
-    subcategory(category_code: string): Promise<ResponseList<Category>> {
-        return this.client.rest.get(SUBCATEGORY, {category_code});
+    subcategory(
+        params: RequestAppealSubcategoryParams,
+    ): Promise<ResponseList<Category>> {
+        return this.client.rest.get(SUBCATEGORY, params);
     }
     
     uploadFile(file: File): Promise<ResponseItem<string>> {
@@ -32,4 +34,12 @@ export class UsersAppealsApiService {
     createAppeal(data: Appeal): Promise<void> {
         return this.client.rest.post(APPEALS, data);
     }    
+}
+
+export interface RequestAppealCategoryParams {
+    lang?: string;
+}
+
+export interface RequestAppealSubcategoryParams extends RequestAppealCategoryParams {
+    category_code: string;
 }
