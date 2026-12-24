@@ -35,7 +35,9 @@ export class SpaceFilesApiService {
         params: RequestSpaceElementListParams,
         signal?: AbortSignal,
     ): Promise<SpaceListResponse<SpaceElement>> {
-        return this.client.rest.get(`${SPACES}/${id}${FILES}/list`, params, { signal });
+        return this.client.rest.get(`${SPACES}/${id}${FILES}/list`, params, {
+            signal,
+        });
     }
 
     listAccessUsers(
@@ -89,11 +91,15 @@ export class SpaceFilesApiService {
         return this.client.rest.delete(`${SPACES}/${id}${FILES}`, params);
     }
 
-    copy(
-        id: number,
-        params: RequestSpaceCopyFileParams,
-    ): Promise<void> {
+    copy(id: number, params: RequestSpaceCopyFileParams): Promise<void> {
         return this.client.rest.post(`${SPACES}/${id}${FILES_COPY}`, params);
+    }
+
+    copySync(id: number, params: RequestSpaceCopyFileParams): Promise<void> {
+        return this.client.rest.post(
+            `${SPACES}/${id}${FILES_COPY}_sync`,
+            params,
+        );
     }
 
     copyFromNextbox(
@@ -106,12 +112,32 @@ export class SpaceFilesApiService {
         );
     }
 
+    copyFromNextboxSync(
+        id: number,
+        params: RequestCopyFromNextboxParams,
+    ): Promise<void> {
+        return this.client.rest.post(
+            `${SPACES}/${id}${FILES_COPY}/from/nextbox_sync`,
+            params,
+        );
+    }
+
     copyToNextbox(
         id: number,
         params: RequestCopyToNextboxParams,
     ): Promise<void> {
         return this.client.rest.post(
             `${SPACES}/${id}${FILES_COPY}/to/nextbox`,
+            params,
+        );
+    }
+
+    copyToNextboxSync(
+        id: number,
+        params: RequestCopyToNextboxParams,
+    ): Promise<void> {
+        return this.client.rest.post(
+            `${SPACES}/${id}${FILES_COPY}/to/nextbox_sync`,
             params,
         );
     }
@@ -146,10 +172,7 @@ export class SpaceFilesApiService {
         );
     }
 
-    zipToNextbox(
-        id: number,
-        params: RequestZipToNextboxParams,
-    ): Promise<void> {
+    zipToNextbox(id: number, params: RequestZipToNextboxParams): Promise<void> {
         return this.client.rest.post(
             `${SPACES}/${id}${FILES}/zip/to/nextbox`,
             params,
@@ -326,6 +349,7 @@ export interface RequestSpaceDeleteFilesParams {
 export interface RequestSpaceCopyFileParams {
     file_id: string;
     file_version_id?: string | null;
+    zip_entry_path?: string;
     name?: string | null;
     to_parent_id?: string | null;
     to_space_id?: number | null;
@@ -337,7 +361,12 @@ export interface RequestSpaceCopyFileParams {
 
 export type RequestCopyFromNextboxParams = Pick<
     RequestSpaceCopyFileParams,
-    'file_version_id' | 'name' | 'to_parent_id' | 'overwrite' | 'resolve_conflict_duplicate'
+    | 'file_version_id'
+    | 'zip_entry_path'
+    | 'name'
+    | 'to_parent_id'
+    | 'overwrite'
+    | 'resolve_conflict_duplicate'
 > & {
     from_path: string;
     from_divide_id?: number | null;
@@ -345,7 +374,12 @@ export type RequestCopyFromNextboxParams = Pick<
 
 export type RequestCopyToNextboxParams = Pick<
     RequestSpaceCopyFileParams,
-    'file_id' | 'file_version_id' | 'name' | 'overwrite' | 'resolve_conflict_duplicate'
+    | 'file_id'
+    | 'file_version_id'
+    | 'zip_entry_path'
+    | 'name'
+    | 'overwrite'
+    | 'resolve_conflict_duplicate'
 > & {
     to_path: string;
     to_divide_id?: number | null;
@@ -396,6 +430,7 @@ export interface RequestSpaceDownloadFileParams {
 
 export interface RequestSpaceDownloadDirParams {
     file_id: string;
+    zip_entry_path?: string;
 }
 
 export interface RequestSpaceMoveItem {
@@ -443,7 +478,9 @@ export interface SpaceListResponse<T> extends ResponseList<T> {
     access_mode: PermissionType;
 }
 
-export type RequestSpaceFileAccessUsersParams = Partial<Pick<RequestBaseParams, 'limit' | 'offset'>> & {
+export type RequestSpaceFileAccessUsersParams = Partial<
+    Pick<RequestBaseParams, 'limit' | 'offset'>
+> & {
     file_id: string;
     with_owner?: boolean;
     search?: string;
